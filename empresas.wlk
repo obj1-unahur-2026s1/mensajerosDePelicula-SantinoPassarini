@@ -28,4 +28,12 @@ object mensajeria {
     method pesoUltimoMensajero() = self.ultimoMensajero().pesoTotal()
     method ultimoMensajero() = mensajeros.last()
     method pesoTotalDeLosMensajeros() = mensajeros.sum({m => m.pesoTotal()})
+
+    method alMenosUnMensajeroPuedeEntregar(unPaquete) {
+        return mensajeros.any({m => unPaquete.puedeSerEntregado(m)})
+    }
+
+    method losQuePuedenLlevar(unPaquete) {
+        return mensajeros.filter({m => unPaquete.puedeSerEntregado(m)})
+    }
 }
